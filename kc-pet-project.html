@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KC Pet Project | Become a Loyal Companion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;600;700;800;900&family=Lora:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sky: #36b4e5;
+    --red: #db0632;
+    --brown: #502c1d;
+    --cream: #fdf6ee;
+    --white: #ffffff;
+    --dark: #1a0a05;
+    --mid: #7a4a33;
+    --light-sky: #d2f0fa;
+    --sky-dark: #1a8ab5;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 40px;
+    background: rgba(253,246,238,0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 2px solid var(--sky);
+    box-shadow: 0 2px 20px rgba(54,180,229,0.12);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+
+  .nav-logo img {
+    height: 44px;
+    object-fit: contain;
+  }
+
+  .nav-cta {
+    background: var(--red);
+    color: var(--white);
+    text-decoration: none;
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 2px;
+    font-size: 1rem;
+    padding: 10px 28px;
+    border-radius: 4px;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .nav-cta:hover { background: #b5041f; transform: translateY(-2px); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    background: var(--brown);
+    padding-top: 80px;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background-image: url('https://kcpetproject.org/wp-content/uploads/KCPP-staff-with-puppy.jpg');
+    background-size: cover;
+    background-position: center top;
+    opacity: 0.22;
+  }
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(80,44,29,0.92) 0%, rgba(26,10,5,0.75) 60%, rgba(54,180,229,0.25) 100%);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 80px 40px 80px;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeUp 1s ease 0.2s forwards;
+  }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-eyebrow {
+    display: inline-block;
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 4px;
+    font-size: 0.95rem;
+    color: var(--sky);
+    background: rgba(54,180,229,0.15);
+    border: 1px solid var(--sky);
+    padding: 6px 20px;
+    border-radius: 2px;
+    margin-bottom: 24px;
+  }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    color: var(--white);
+    line-height: 1;
+    letter-spacing: 2px;
+    margin-bottom: 24px;
+  }
+
+  .hero h1 span { color: var(--sky); }
+
+  .hero-sub {
+    font-size: 1.2rem;
+    color: rgba(255,255,255,0.85);
+    line-height: 1.7;
+    margin-bottom: 16px;
+    font-weight: 600;
+  }
+
+  .hero-sub2 {
+    font-style: italic;
+    font-family: 'Lora', serif;
+    color: rgba(255,255,255,0.65);
+    font-size: 1rem;
+    margin-bottom: 40px;
+  }
+
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 48px;
+    margin-bottom: 44px;
+    flex-wrap: wrap;
+  }
+
+  .hero-stat { text-align: center; }
+  .hero-stat .num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.8rem;
+    color: var(--sky);
+    line-height: 1;
+    display: block;
+  }
+  .hero-stat .label {
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+  }
+
+  .hero-cta-group {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--red);
+    color: var(--white);
+    text-decoration: none;
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 2px;
+    font-size: 1.15rem;
+    padding: 16px 44px;
+    border-radius: 4px;
+    transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+    display: inline-block;
+    box-shadow: 0 6px 30px rgba(219,6,50,0.4);
+  }
+  .btn-primary:hover {
+    background: #b5041f;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 40px rgba(219,6,50,0.5);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--white);
+    text-decoration: none;
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 2px;
+    font-size: 1.15rem;
+    padding: 16px 44px;
+    border-radius: 4px;
+    border: 2px solid rgba(255,255,255,0.4);
+    transition: border-color 0.2s, transform 0.2s;
+    display: inline-block;
+  }
+  .btn-secondary:hover {
+    border-color: var(--sky);
+    color: var(--sky);
+    transform: translateY(-3px);
+  }
+
+  .vsl-placeholder {
+    background: rgba(54,180,229,0.08);
+    border: 2px dashed rgba(54,180,229,0.4);
+    border-radius: 8px;
+    padding: 40px;
+    margin: 48px 0;
+    text-align: center;
+    color: rgba(255,255,255,0.5);
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 1rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .vsl-icon { font-size: 2rem; margin-bottom: 8px; display: block; }
+
+  /* SECTION BASE */
+  section { padding: 96px 40px; }
+
+  .container { max-width: 1100px; margin: 0 auto; }
+
+  .section-eyebrow {
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 4px;
+    font-size: 0.9rem;
+    color: var(--sky);
+    display: block;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: var(--brown);
+    line-height: 1.1;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+  }
+
+  .section-title.light { color: var(--white); }
+
+  .section-body {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: #4a3025;
+    max-width: 700px;
+  }
+
+  .section-body.light { color: rgba(255,255,255,0.8); }
+
+  /* PAIN SECTION */
+  .pain-section {
+    background: var(--white);
+    border-top: 4px solid var(--red);
+  }
+
+  .pain-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+  }
+
+  .pain-points {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-top: 32px;
+  }
+
+  .pain-item {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: opacity 0.5s, transform 0.5s;
+  }
+
+  .pain-item.visible { opacity: 1; transform: translateX(0); }
+
+  .pain-icon {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--red);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    color: var(--white);
+  }
+
+  .pain-text h4 {
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--brown);
+    margin-bottom: 4px;
+  }
+  .pain-text p {
+    font-size: 0.95rem;
+    color: #6a4a35;
+    line-height: 1.6;
+  }
+
+  .pain-image-wrap {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 20px 20px 0 var(--light-sky);
+  }
+  .pain-image-wrap img {
+    width: 100%;
+    height: 440px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s;
+  }
+  .pain-image-wrap:hover img { transform: scale(1.03); }
+
+  /* STATS BAND */
+  .stats-band {
+    background: var(--sky);
+    padding: 60px 40px;
+  }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
+    max-width: 1100px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .stat-item .big {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3.5rem;
+    color: var(--white);
+    line-height: 1;
+    display: block;
+  }
+  .stat-item .stat-label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: rgba(255,255,255,0.85);
+    text-transform: uppercase;
+    margin-top: 6px;
+    display: block;
+  }
+
+  /* WHY US */
+  .why-section { background: var(--cream); }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 72px;
+    align-items: center;
+  }
+
+  .testimonial-card {
+    background: var(--white);
+    border-left: 5px solid var(--sky);
+    border-radius: 0 12px 12px 0;
+    padding: 28px 32px;
+    margin-top: 32px;
+    box-shadow: 0 4px 24px rgba(54,180,229,0.1);
+  }
+
+  .testimonial-card p {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--brown);
+    line-height: 1.7;
+    margin-bottom: 12px;
+  }
+
+  .testimonial-card .attr {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--sky-dark);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .credibility-badges {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 32px;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--white);
+    border: 2px solid var(--sky);
+    border-radius: 32px;
+    padding: 8px 18px;
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: var(--brown);
+  }
+
+  .badge .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--sky); }
+
+  .why-image {
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .why-image img {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+    display: block;
+  }
+
+  .why-image-badge {
+    position: absolute;
+    bottom: 24px;
+    right: 24px;
+    background: var(--red);
+    color: var(--white);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 2px;
+    padding: 12px 20px;
+    border-radius: 4px;
+    text-align: center;
+  }
+
+  /* STEPS */
+  .steps-section {
+    background: var(--brown);
+    color: var(--white);
+  }
+
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    margin-top: 56px;
+  }
+
+  .step-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(54,180,229,0.25);
+    border-radius: 12px;
+    padding: 40px 32px;
+    text-align: center;
+    transition: background 0.3s, transform 0.3s;
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  .step-card.visible { opacity: 1; transform: translateY(0); }
+
+  .step-card:hover {
+    background: rgba(54,180,229,0.1);
+    transform: translateY(-6px);
+  }
+
+  .step-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4rem;
+    color: var(--sky);
+    line-height: 1;
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .step-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    color: var(--white);
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+  }
+
+  .step-body {
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.7;
+  }
+
+  .steps-cta { text-align: center; margin-top: 52px; }
+
+  /* COMMUNITY */
+  .community-section { background: var(--white); }
+
+  .community-header {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+
+  .community-header .section-title { color: var(--brown); }
+
+  .tiers {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+
+  .tier {
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 40px rgba(80,44,29,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .tier:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 16px 60px rgba(80,44,29,0.18);
+  }
+
+  .tier.featured { transform: scale(1.04); }
+  .tier.featured:hover { transform: scale(1.04) translateY(-8px); }
+
+  .tier-header {
+    padding: 32px 28px 24px;
+    text-align: center;
+  }
+
+  .tier-1 .tier-header { background: var(--light-sky); }
+  .tier-2 .tier-header { background: var(--sky); }
+  .tier-3 .tier-header { background: var(--brown); }
+
+  .tier-icon { font-size: 2.5rem; margin-bottom: 12px; display: block; }
+
+  .tier-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: 2px;
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .tier-1 .tier-name { color: var(--sky-dark); }
+  .tier-2 .tier-name { color: var(--white); }
+  .tier-3 .tier-name { color: var(--sky); }
+
+  .tier-price {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.8rem;
+    display: block;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .tier-1 .tier-price { color: var(--brown); }
+  .tier-2 .tier-price { color: var(--white); }
+  .tier-3 .tier-price { color: var(--white); }
+
+  .tier-period {
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0.7;
+  }
+
+  .tier-1 .tier-period { color: var(--brown); }
+  .tier-2 .tier-period { color: var(--white); }
+  .tier-3 .tier-period { color: var(--cream); }
+
+  .tier-body {
+    background: var(--cream);
+    padding: 28px;
+  }
+
+  .tier-impact {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--sky-dark);
+    margin-bottom: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(54,180,229,0.2);
+    font-style: italic;
+  }
+
+  .tier-perks {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+
+  .tier-perks li {
+    font-size: 0.9rem;
+    color: #4a3025;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .tier-perks li::before {
+    content: '✓';
+    color: var(--sky);
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+
+  .tier-btn {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 2px;
+    font-size: 1rem;
+    padding: 14px 20px;
+    border-radius: 4px;
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .tier-1 .tier-btn { background: var(--sky); color: var(--white); }
+  .tier-1 .tier-btn:hover { background: var(--sky-dark); }
+
+  .tier-2 .tier-btn { background: var(--red); color: var(--white); }
+  .tier-2 .tier-btn:hover { background: #b5041f; }
+
+  .tier-3 .tier-btn { background: var(--brown); color: var(--white); }
+  .tier-3 .tier-btn:hover { background: #3a1d0e; }
+
+  /* SOCIAL PROOF */
+  .social-section { background: var(--cream); }
+
+  .proof-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    margin-top: 48px;
+  }
+
+  .proof-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 32px;
+    box-shadow: 0 4px 24px rgba(80,44,29,0.07);
+    border-top: 4px solid var(--sky);
+  }
+
+  .proof-card p {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--brown);
+    line-height: 1.7;
+    margin-bottom: 16px;
+  }
+
+  .proof-attr {
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--sky-dark);
+  }
+
+  .partners-row {
+    display: flex;
+    gap: 32px;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 56px;
+    opacity: 0.7;
+  }
+
+  .partner-badge {
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 2px;
+    font-size: 0.9rem;
+    color: var(--mid);
+    padding: 8px 20px;
+    border: 2px solid var(--mid);
+    border-radius: 4px;
+    opacity: 0.6;
+  }
+
+  /* DONATION FORM SECTION */
+  .donate-section {
+    background: linear-gradient(135deg, var(--red) 0%, #9a021f 100%);
+    color: var(--white);
+    text-align: center;
+  }
+
+  .donate-section .section-title { color: var(--white); }
+
+  .amount-grid {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 40px 0;
+  }
+
+  .amount-btn {
+    background: rgba(255,255,255,0.15);
+    border: 2px solid rgba(255,255,255,0.4);
+    color: var(--white);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+    padding: 16px 36px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s, transform 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .amount-btn.active,
+  .amount-btn:hover {
+    background: rgba(255,255,255,0.3);
+    border-color: var(--white);
+    transform: translateY(-3px);
+  }
+
+  .donate-form-note {
+    font-size: 0.9rem;
+    opacity: 0.8;
+    margin-top: 8px;
+    font-style: italic;
+  }
+
+  .donate-embed-placeholder {
+    background: rgba(255,255,255,0.1);
+    border: 2px dashed rgba(255,255,255,0.4);
+    border-radius: 8px;
+    padding: 40px;
+    margin: 32px auto;
+    max-width: 600px;
+    font-style: italic;
+    opacity: 0.75;
+  }
+
+  /* FAQ */
+  .faq-section { background: var(--white); }
+
+  .faq-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 48px;
+  }
+
+  .faq-item {
+    background: var(--cream);
+    border-radius: 10px;
+    padding: 24px 28px;
+    border-left: 4px solid var(--sky);
+    cursor: pointer;
+    transition: box-shadow 0.2s;
+  }
+
+  .faq-item:hover { box-shadow: 0 4px 20px rgba(54,180,229,0.15); }
+
+  .faq-q {
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--brown);
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .faq-toggle {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    background: var(--sky);
+    color: var(--white);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .faq-a {
+    font-size: 0.92rem;
+    color: #5a3a27;
+    line-height: 1.7;
+  }
+
+  /* EMAIL OPT-IN */
+  .optin-section {
+    background: var(--brown);
+    color: var(--white);
+    text-align: center;
+  }
+
+  .optin-section .section-title { color: var(--sky); }
+
+  .optin-form {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 36px;
+  }
+
+  .optin-input {
+    flex: 1;
+    max-width: 380px;
+    padding: 16px 20px;
+    border-radius: 4px;
+    border: none;
+    font-family: 'Nunito', sans-serif;
+    font-size: 1rem;
+    background: rgba(255,255,255,0.12);
+    color: var(--white);
+    border: 2px solid rgba(255,255,255,0.25);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .optin-input::placeholder { color: rgba(255,255,255,0.5); }
+  .optin-input:focus { border-color: var(--sky); }
+
+  .optin-note {
+    font-size: 0.85rem;
+    opacity: 0.6;
+    margin-top: 16px;
+    font-style: italic;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark);
+    color: rgba(255,255,255,0.55);
+    padding: 48px 40px;
+    text-align: center;
+  }
+
+  footer img { height: 48px; margin-bottom: 20px; opacity: 0.8; }
+
+  .footer-links {
+    display: flex;
+    gap: 24px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 16px 0;
+  }
+
+  .footer-links a {
+    color: rgba(255,255,255,0.5);
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--sky); }
+
+  .footer-copy { font-size: 0.82rem; margin-top: 16px; }
+
+  /* SCROLL ANIMATIONS */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .pain-grid, .why-grid { grid-template-columns: 1fr; }
+    .pain-image-wrap { display: none; }
+    .steps-grid, .tiers, .proof-grid, .faq-grid { grid-template-columns: 1fr; }
+    .stats-row { grid-template-columns: repeat(2, 1fr); }
+    .hero-stats { gap: 28px; }
+    nav { padding: 12px 20px; }
+    section { padding: 64px 20px; }
+    .tier.featured { transform: none; }
+    .tier.featured:hover { transform: translateY(-8px); }
+  }
+
+  @media (max-width: 600px) {
+    .stats-row { grid-template-columns: 1fr 1fr; }
+    .hero h1 { font-size: 2.8rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="https://kcpetproject.org" class="nav-logo">
+    <img src="https://kcpetproject.org/wp-content/uploads/kcpet-project.png" alt="KC Pet Project" onerror="this.style.display='none'">
+  </a>
+  <a href="https://donate.kcpetproject.org/give/60390/" class="nav-cta">Become a Loyal Companion</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <span class="hero-eyebrow">Kansas City's No-Kill Animal Shelter</span>
+    <h1>16,000 Animals Need You <span>Every Year</span></h1>
+    <p class="hero-sub">KC Pet Project is the only open-admission no-kill shelter in Kansas City. We take in every animal, regardless of age, breed, or health. No monthly donor means no safety net.</p>
+    <p class="hero-sub2">For less than two cups of coffee a month, you keep a family together.</p>
+
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="num">16,028</span>
+        <span class="label">Animals Cared for in 2024</span>
+      </div>
+      <div class="hero-stat">
+        <span class="num">91%</span>
+        <span class="label">Live Release Rate</span>
+      </div>
+      <div class="hero-stat">
+        <span class="num">1,856</span>
+        <span class="label">Lost Pets Reunited in 2024</span>
+      </div>
+    </div>
+
+    <div class="hero-cta-group">
+      <a href="https://donate.kcpetproject.org/give/60390/" class="btn-primary">Join the Loyal Companions</a>
+      <a href="#how-it-works" class="btn-secondary">See How It Works</a>
+    </div>
+  </div>
+</section>
+
+<!-- VSL PLACEHOLDER -->
+<div style="background:var(--brown);padding:0 40px 64px;">
+  <div class="vsl-placeholder">
+    <span class="vsl-icon">▶</span>
+    VIDEO GOES HERE — Your intro video about KC Pet Project. Keep it under 90 seconds. Show the animals, the people, and the mission. End with the monthly giving ask.
+  </div>
+</div>
+
+<!-- PAIN POINTS -->
+<section class="pain-section">
+  <div class="container">
+    <div class="pain-grid">
+      <div>
+        <span class="section-eyebrow">The Reality in Kansas City</span>
+        <h2 class="section-title">Every Day, Pets in KC Need a Second Chance</h2>
+        <p class="section-body" style="margin-bottom:0;">40 to 60 new animals walk through our doors every single day, 7 days a week. No exceptions. No intake limits. That is what it means to be open admission. And the pressure on our staff, our resources, and the animals themselves is relentless.</p>
+
+        <div class="pain-points">
+          <div class="pain-item">
+            <div class="pain-icon">🐾</div>
+            <div class="pain-text">
+              <h4>Pets flood in faster than they get adopted</h4>
+              <p>Stray and lost pet intake is up 79% compared to 2019 levels. The need is not slowing down.</p>
+            </div>
+          </div>
+          <div class="pain-item" style="transition-delay:0.1s;">
+            <div class="pain-icon">💊</div>
+            <div class="pain-text">
+              <h4>Medical care is expensive and non-negotiable</h4>
+              <p>Injured, abused, and sick animals arrive every day. Without funding, their options disappear fast.</p>
+            </div>
+          </div>
+          <div class="pain-item" style="transition-delay:0.2s;">
+            <div class="pain-icon">👨‍👩‍👧</div>
+            <div class="pain-text">
+              <h4>Families surrender pets they desperately love</h4>
+              <p>Financial hardship forces people to give up animals they cannot afford to keep. It breaks everyone.</p>
+            </div>
+          </div>
+          <div class="pain-item" style="transition-delay:0.3s;">
+            <div class="pain-icon">⏰</div>
+            <div class="pain-text">
+              <h4>Time-sensitive rescues happen every day</h4>
+              <p>Newborn kittens needing bottle feeding. Injured dogs needing emergency surgery. The clock never stops.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="pain-image-wrap">
+        <img src="https://kcpetproject.org/wp-content/uploads/sick-dog.jpg" alt="KC Pet Project animal in care">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAND -->
+<div class="stats-band">
+  <div class="stats-row">
+    <div class="stat-item reveal">
+      <span class="big">10,436</span>
+      <span class="stat-label">Adoptions in 2024</span>
+    </div>
+    <div class="stat-item reveal" style="transition-delay:0.1s;">
+      <span class="big">9,482</span>
+      <span class="stat-label">Spay/Neuter Surgeries</span>
+    </div>
+    <div class="stat-item reveal" style="transition-delay:0.2s;">
+      <span class="big">14</span>
+      <span class="stat-label">Adoption Locations</span>
+    </div>
+    <div class="stat-item reveal" style="transition-delay:0.3s;">
+      <span class="big">$7.8M</span>
+      <span class="stat-label">Volunteer Time Donated</span>
+    </div>
+  </div>
+</div>
+
+<!-- WHY US -->
+<section class="why-section">
+  <div class="container">
+    <div class="why-grid">
+      <div>
+        <span class="section-eyebrow">Why KC Pet Project</span>
+        <h2 class="section-title">We Turned a Catch-and-Kill Shelter into a Model for the Nation</h2>
+        <p class="section-body">When KC Pet Project took over Kansas City's municipal shelter in January 2012, the euthanasia rate was over 60%. Within 6 months, our team drove it below 10% and achieved No-Kill status. That had never happened in Kansas City's history. Today we serve as a nationally recognized model for progressive, lifesaving animal welfare. Your monthly gift is what keeps that standard alive.</p>
+
+        <div class="credibility-badges">
+          <span class="badge"><span class="dot"></span> Guidestar Certified</span>
+          <span class="badge"><span class="dot"></span> Maddie's Fund Partner</span>
+          <span class="badge"><span class="dot"></span> Petco Love Partner</span>
+          <span class="badge"><span class="dot"></span> No-Kill Since 2012</span>
+        </div>
+
+        <div class="testimonial-card">
+          <p>"KCPP is a national leader. They have built something that other cities are still trying to figure out. The community showed up, and the animals are alive because of it."</p>
+          <span class="attr">Best Friends Animal Society</span>
+        </div>
+      </div>
+      <div class="why-image reveal">
+        <img src="https://kcpetproject.org/wp-content/uploads/KCPP-staff-with-puppy.jpg" alt="KC Pet Project staff with a puppy">
+        <div class="why-image-badge">No-Kill Since 2012</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="steps-section" id="how-it-works">
+  <div class="container">
+    <div style="text-align:center; margin-bottom:12px;">
+      <span class="section-eyebrow" style="color:var(--sky);">Becoming a Loyal Companion</span>
+      <h2 class="section-title light">Three Steps. Real Impact. Every Month.</h2>
+      <p class="section-body light" style="margin:0 auto 0;">You do not need to volunteer, attend events, or figure out where your money goes. You just decide. We handle everything else.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <span class="step-num">01</span>
+        <div class="step-title">Choose Your Monthly Amount</div>
+        <p class="step-body">Pick a tier that fits your life. Even $12.50 a month provides formula for two litters of neonatal kittens. There is no wrong amount. Every dollar works.</p>
+      </div>
+      <div class="step-card" style="transition-delay:0.15s;">
+        <span class="step-num">02</span>
+        <div class="step-title">We Put It to Work Immediately</div>
+        <p class="step-body">Your gift funds vaccinations, emergency surgeries, foster care, and the Keep 'Em Together KC program that prevents unnecessary surrenders across Kansas City.</p>
+      </div>
+      <div class="step-card" style="transition-delay:0.3s;">
+        <span class="step-num">03</span>
+        <div class="step-title">Watch the Impact All Year Long</div>
+        <p class="step-body">You will receive monthly impact updates, real stories from animals your gift helped, and behind-the-scenes access as a named Loyal Companion of KC Pet Project.</p>
+      </div>
+    </div>
+    <div class="steps-cta">
+      <a href="https://donate.kcpetproject.org/give/60390/" class="btn-primary">Start My Monthly Gift</a>
+    </div>
+  </div>
+</section>
+
+<!-- LOYAL COMPANIONS TIERS -->
+<section class="community-section">
+  <div class="container">
+    <div class="community-header reveal">
+      <span class="section-eyebrow">The Loyal Companions Program</span>
+      <h2 class="section-title">Find Your Level of Impact</h2>
+      <p class="section-body" style="margin:0 auto; text-align:center; max-width:600px;">You are not just donating. You are joining a community of people who believe Kansas City can be the most compassionate city in America for pets and the people who love them.</p>
+    </div>
+    <div class="tiers">
+
+      <!-- TIER 1 -->
+      <div class="tier tier-1 reveal">
+        <div class="tier-header">
+          <span class="tier-icon">🐾</span>
+          <span class="tier-name">Companion</span>
+          <span class="tier-price">$15</span>
+          <span class="tier-period">/ month</span>
+        </div>
+        <div class="tier-body">
+          <p class="tier-impact">"Your $15/month provides formula for two full litters of neonatal kittens who have no mother."</p>
+          <ul class="tier-perks">
+            <li>Monthly impact email with real animal stories</li>
+            <li>Name on the KC Pet Project digital donor wall</li>
+            <li>Exclusive Loyal Companions email updates</li>
+            <li>Cancel anytime, no hassle</li>
+          </ul>
+          <a href="https://donate.kcpetproject.org/give/60390/" class="tier-btn">Join as a Companion</a>
+        </div>
+      </div>
+
+      <!-- TIER 2 FEATURED -->
+      <div class="tier tier-2 featured reveal" style="transition-delay:0.15s;">
+        <div class="tier-header">
+          <span class="tier-icon">❤️</span>
+          <span class="tier-name">Guardian</span>
+          <span class="tier-price">$50</span>
+          <span class="tier-period">/ month</span>
+        </div>
+        <div class="tier-body">
+          <p class="tier-impact">"Your $50/month covers the vaccinations every adult dog and cat needs when they arrive at our shelter."</p>
+          <ul class="tier-perks">
+            <li>Everything in Companion tier</li>
+            <li>Quarterly behind-the-scenes shelter update</li>
+            <li>Handwritten thank-you from a KC Pet Project staff member</li>
+            <li>Priority updates during emergency rescue situations</li>
+            <li>Named Guardian in all KCPP communications</li>
+          </ul>
+          <a href="https://donate.kcpetproject.org/give/60390/" class="tier-btn">Join as a Guardian</a>
+        </div>
+      </div>
+
+      <!-- TIER 3 -->
+      <div class="tier tier-3 reveal" style="transition-delay:0.3s;">
+        <div class="tier-header">
+          <span class="tier-icon">🏆</span>
+          <span class="tier-name">Champion</span>
+          <span class="tier-price">$100</span>
+          <span class="tier-period">/ month</span>
+        </div>
+        <div class="tier-body">
+          <p class="tier-impact">"Your $100/month provides diagnostic x-rays and pain management for at least 5 injured or abused pets."</p>
+          <ul class="tier-perks">
+            <li>Everything in Guardian tier</li>
+            <li>Polaroid photo of an animal your gift helped, mailed quarterly</li>
+            <li>Personal outreach from KCPP leadership on your anniversary</li>
+            <li>Early access to the annual impact report</li>
+            <li>Named Champion on the shelter's physical donor recognition wall</li>
+          </ul>
+          <a href="https://donate.kcpetproject.org/give/60390/" class="tier-btn">Join as a Champion</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL PROOF -->
+<section class="social-section">
+  <div class="container">
+    <div style="text-align:center;" class="reveal">
+      <span class="section-eyebrow">What the Community Says</span>
+      <h2 class="section-title">Real People. Real Impact. Real Kansas City.</h2>
+    </div>
+
+    <div class="proof-grid">
+      <div class="proof-card reveal">
+        <p>"I adopted my dog Cooper from KC Pet Project three years ago. Becoming a monthly donor felt like the most natural thing in the world. They saved his life. Now I help them save others."</p>
+        <span class="proof-attr">Monthly Donor, Overland Park</span>
+      </div>
+      <div class="proof-card reveal" style="transition-delay:0.15s;">
+        <p>"The Keep 'Em Together program kept my cat with me when I thought I had no options. I had no money for his vet care and they helped me find resources. I will never forget that."</p>
+        <span class="proof-attr">KC Pet Project Client</span>
+      </div>
+      <div class="proof-card reveal" style="transition-delay:0.3s;">
+        <p>"What they built here in Kansas City is remarkable. Turning a 60% euthanasia rate into a No-Kill shelter within six months? That is leadership. That is community. That is love."</p>
+        <span class="proof-attr">Animal Welfare Advocate, Kansas City</span>
+      </div>
+    </div>
+
+    <div class="partners-row">
+      <span class="partner-badge">Maddie's Fund</span>
+      <span class="partner-badge">Petco Love</span>
+      <span class="partner-badge">Best Friends Animal Society</span>
+      <span class="partner-badge">PetSmart Charities</span>
+      <span class="partner-badge">City of Kansas City</span>
+    </div>
+  </div>
+</section>
+
+<!-- DONATION FORM -->
+<section class="donate-section">
+  <div class="container">
+    <span class="section-eyebrow" style="color:rgba(255,255,255,0.7);">Join Today</span>
+    <h2 class="section-title" style="font-size:clamp(2rem,5vw,3.5rem);">Your Monthly Gift Starts Here</h2>
+    <p style="font-size:1.1rem; opacity:0.85; max-width:600px; margin:0 auto 8px; line-height:1.7;">Set it once. Cancel anytime. Make a difference every single month for Kansas City's animals.</p>
+
+    <div class="amount-grid">
+      <a href="https://donate.kcpetproject.org/give/60390/" class="amount-btn">$15 / mo</a>
+      <a href="https://donate.kcpetproject.org/give/60390/" class="amount-btn active">$50 / mo</a>
+      <a href="https://donate.kcpetproject.org/give/60390/" class="amount-btn">$100 / mo</a>
+      <a href="https://donate.kcpetproject.org/give/60390/" class="amount-btn">Custom</a>
+    </div>
+
+    <div class="donate-embed-placeholder">
+      DONATION FORM EMBED — Connect to: https://donate.kcpetproject.org/give/60390/<br>Default amounts: $15 / $50 / $100 / Other<br>Pre-select "Monthly" as the giving frequency.
+    </div>
+
+    <p class="donate-form-note">Your gift is tax-deductible. KC Pet Project is a 501(c)(3) nonprofit, EIN 45-3067615. You will receive a receipt for your records.</p>
+  </div>
+</section>
+
+<!-- FAQS -->
+<section class="faq-section">
+  <div class="container">
+    <div class="reveal" style="text-align:center; margin-bottom:0;">
+      <span class="section-eyebrow">Got Questions</span>
+      <h2 class="section-title">We Have Answers</h2>
+    </div>
+    <div class="faq-grid">
+
+      <div class="faq-item reveal">
+        <div class="faq-q">
+          How is my monthly donation used?
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-a">Your monthly gift directly funds veterinary care, vaccinations, emergency surgeries, foster care support, the Keep 'Em Together KC program, and daily shelter operations. Every dollar stays in Kansas City working for the animals.</div>
+      </div>
+
+      <div class="faq-item reveal" style="transition-delay:0.05s;">
+        <div class="faq-q">
+          Can I cancel my monthly gift anytime?
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-a">Yes. You can cancel, pause, or change your monthly gift at any time with no penalty, no questions asked. Just contact us and we will take care of it promptly. We want giving to feel easy and guilt-free.</div>
+      </div>
+
+      <div class="faq-item reveal" style="transition-delay:0.1s;">
+        <div class="faq-q">
+          Is KC Pet Project a legitimate nonprofit?
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-a">Yes. KC Pet Project is a fully accredited 501(c)(3) nonprofit (EIN 45-3067615), reviewed by GuideStar and the Greater Kansas City Community Foundation, and is a recognized partner of Maddie's Fund, Petco Love, and Best Friends Animal Society.</div>
+      </div>
+
+      <div class="faq-item reveal" style="transition-delay:0.15s;">
+        <div class="faq-q">
+          Is my donation tax-deductible?
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-a">Yes. Your donations to KC Pet Project are fully tax-deductible to the extent allowed by law. You will receive a tax receipt after your gift processes each month. Please consult your tax advisor for specifics on your situation.</div>
+      </div>
+
+      <div class="faq-item reveal" style="transition-delay:0.2s;">
+        <div class="faq-q">
+          What makes KC Pet Project different from other shelters?
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-a">We are the only open-admission, no-kill shelter in Kansas City. That means we accept every animal, regardless of age, breed, health, or temperament. No other shelter in the metro makes that commitment. We also run the city's official animal control contract, making us the last line of defense for KC's homeless pets.</div>
+      </div>
+
+      <div class="faq-item reveal" style="transition-delay:0.25s;">
+        <div class="faq-q">
+          What is the Loyal Companions program?
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-a">The Loyal Companions program is KC Pet Project's monthly giving community. Members make automatic monthly contributions that give our team the predictable, reliable funding we need to plan ahead, staff up during surges, and never turn an animal away. Members receive exclusive updates, stories, and recognition based on their giving level.</div>
+      </div>
+
+      <div class="faq-item reveal" style="transition-delay:0.3s;">
+        <div class="faq-q">
+          How quickly will I see what my gift is doing?
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-a">Right away. You will receive a welcome email immediately after joining, followed by a monthly impact email that shares real animal stories, specific outcomes, and updates on how your gift is being used. No black hole. No wondering. You will know.</div>
+      </div>
+
+      <div class="faq-item reveal" style="transition-delay:0.35s;">
+        <div class="faq-q">
+          Can I volunteer or foster in addition to giving?
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-a">Absolutely, and we would love that. KC Pet Project has active volunteer, foster, and Dog Day Out programs. Your monthly gift combined with time and community is an incredible combination. Visit kcpetproject.org/volunteer to learn more.</div>
+      </div>
+
+      <div class="faq-item reveal" style="transition-delay:0.4s;">
+        <div class="faq-q">
+          What is the Keep 'Em Together KC program?
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-a">Keep 'Em Together KC helps pet owners facing financial hardship with resources like vet care assistance, food, and rehoming support so they do not have to give up a pet they love. Monthly donors fund this program directly, helping Kansas City families stay whole.</div>
+      </div>
+
+      <div class="faq-item reveal" style="transition-delay:0.45s;">
+        <div class="faq-q">
+          What happens if I have questions about my donation?
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-a">Just reach out. You can call us at 816-683-1383 or contact us through kcpetproject.org/contact. Our team is happy to help you update your information, change your giving amount, or answer any questions you have about your Loyal Companions membership.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EMAIL OPT-IN -->
+<section class="optin-section">
+  <div class="container">
+    <span class="section-eyebrow" style="color:rgba(255,255,255,0.5);">Stay Connected</span>
+    <h2 class="section-title">Not Ready to Give Monthly? Stay in the Loop.</h2>
+    <p style="color:rgba(255,255,255,0.7); max-width:560px; margin:0 auto; line-height:1.7;">Sign up to receive real stories from KC Pet Project, updates on animals who need homes, and news about how our community is making Kansas City a more compassionate place.</p>
+
+    <div class="optin-form">
+      <input type="email" class="optin-input" placeholder="Your email address">
+      <a href="https://kcpetproject.org/about/newsletter-signup/" class="btn-primary" style="white-space:nowrap;">Count Me In</a>
+    </div>
+    <p class="optin-note">Unsubscribe anytime. We respect your inbox.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <img src="https://kcpetproject.org/wp-content/uploads/kcpet-project.png" alt="KC Pet Project" onerror="this.style.display='none'">
+  <div class="footer-links">
+    <a href="https://kcpetproject.org/adopt/">Adopt</a>
+    <a href="https://kcpetproject.org/volunteer/">Volunteer</a>
+    <a href="https://kcpetproject.org/programs/foster/">Foster</a>
+    <a href="https://kcpetproject.org/donate/">Donate</a>
+    <a href="https://kcpetproject.org/contact/">Contact</a>
+    <a href="https://kcpetproject.org/privacy/">Privacy Policy</a>
+  </div>
+  <p class="footer-copy">© KC Pet Project. All rights reserved. 501(c)(3) nonprofit. EIN 45-3067615.<br>7077 Elmwood Ave, Kansas City, MO 64132 | 816.683.1383</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal, .pain-item, .step-card').forEach(el => observer.observe(el));
+
+  // Amount btn active state
+  document.querySelectorAll('.amount-btn').forEach(btn => {
+    btn.addEventListener('click', function(e) {
+      document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+</script>
+
+</body>
+</html>
